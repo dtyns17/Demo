@@ -2,7 +2,7 @@
 
 ## Completed in this iteration
 
-- [x] 4 zones and 22 sequentially unlocked missions.
+- [x] 4 zones and 24 sequentially unlocked missions.
 - [x] Boss challenge at the end of each zone.
 - [x] Real implementations: Stack, Queue, Singly/Doubly Linked List, BST, Graph BFS/DFS/shortest path, Hash Table chaining.
 - [x] Bubble, Selection, Insertion and Merge Sort; Linear and Binary Search.
@@ -18,7 +18,7 @@
 - [ ] Add sound effects and complete accessibility review.
 - [ ] Add backend accounts/cloud sync/online leaderboard if required.
 - [x] Add Vercel SPA deployment configuration.\n- [ ] Connect Vercel project, deploy and verify the public URL.
-- [ ] Perform final QA on all 22 levels and publish release notes.
+- [ ] Perform final QA on all 24 levels and publish release notes.
 
 ## Acceptance notes
 
