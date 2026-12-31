@@ -23,7 +23,7 @@ test('player can clear the first Stack mission and unlock the next level', async
 test('player progress is saved locally and visible in profile', async ({ page }) => {
   await page.getByRole('button', { name: /Hồ sơ kỹ sư/i }).click();
   await expect(page.getByRole('heading', { name: /PLAYER PROFILE/i })).toBeVisible();
-  await expect(page.getByText('0/22')).toBeVisible();
+  await expect(page.getByText('0/24')).toBeVisible();
 });
 
 test('layout stays within a narrow mobile viewport', async ({ page }) => {
