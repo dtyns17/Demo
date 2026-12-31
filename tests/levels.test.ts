@@ -15,7 +15,7 @@ describe('Campaign data', () => {
       expect(level.initial.length).toBeGreaterThan(0);
       expect(level.expected.length).toBeGreaterThan(0);
       expect(level.mission.length).toBeGreaterThan(10);
-      expect(level.concept).toContain(''); 
+      expect(level.concept.length).toBeGreaterThan(10); 
       expect(level.time).not.toBe('');
       expect(level.space).not.toBe('');
       expect(level.application).not.toBe('');
