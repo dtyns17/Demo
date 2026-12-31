@@ -1,10 +1,25 @@
 # Roadmap
 
-- [x] Phase 1: nền tảng React/TypeScript, kiến trúc module, UI responsive.
-- [x] Phase 2: chọn module, workspace tương tác, phản hồi thao tác.
-- [x] Phase 3 foundation: Stack, Queue, Linked List, BST, BFS, Hash Table, Bubble Sort, Binary Search.
-- [ ] Phase 3 expansion: DFS, Merge/Selection/Insertion Sort, Doubly Linked List, traversal tree.
-- [ ] Phase 4: timeline từng bước, drag/drop tree và graph.
-- [ ] Phase 5: level map 4 zone, boss, điểm/sao, profile và learning center đầy đủ.
-- [ ] Phase 6: E2E, accessibility, responsive QA toàn diện.
-- [ ] Phase 7: deploy và xác minh demo.
+## Completed in this iteration
+
+- [x] 4 zones and 22 sequentially unlocked missions.
+- [x] Boss challenge at the end of each zone.
+- [x] Real implementations: Stack, Queue, Singly/Doubly Linked List, BST, Graph BFS/DFS/shortest path, Hash Table chaining.
+- [x] Bubble, Selection, Insertion and Merge Sort; Linear and Binary Search.
+- [x] Live node rendering, operation feedback and Bubble Sort trace.
+- [x] XP, stars, level unlocks and local progress persistence.
+- [x] Dashboard, Gameplay, Learning Center, Profile and Settings.
+- [x] Expanded unit tests and CI workflow.
+
+## Remaining before public release
+
+- [ ] Add automated browser E2E tests for the full campaign.
+- [ ] Validate mobile/tablet interaction on real browsers.
+- [ ] Add sound effects and accessibility review.
+- [ ] Add backend accounts/cloud sync/online leaderboard if required.
+- [ ] Deploy to Vercel or Netlify and verify the public URL.
+- [ ] Perform final QA on all 22 levels and publish release notes.
+
+## Acceptance notes
+
+A mission is marked complete only when the engine output matches its expected result. No production deployment is claimed until the deployment URL is checked.
