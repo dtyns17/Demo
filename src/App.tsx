@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Activity, ArrowLeft, BookOpen, Check, ChevronRight, CircleHelp, Cpu, Database, GitBranch, Hash, Layers, Lock, Network, RotateCcw, Search, Settings, ShieldCheck, Sparkles, Star, Trophy, UserRound, Zap } from 'lucide-react';
 import { modules } from './data/modules';
 import { levels, zones, type Level } from './data/levels';
-import { Stack, Queue, LinkedList, BinarySearchTree, bfs, HashTable, bubbleSort, binarySearch } from './engine/structures';
+import { Stack, Queue, LinkedList, DoublyLinkedList, BinarySearchTree, bfs, HashTable, bubbleSort, binarySearch } from './engine/structures';
 import { bubbleSortSteps, depthFirstSearch, insertionSort, linearSearch, mergeSort, selectionSort, shortestPath } from './engine/algorithms';
 import { EMPTY_PROGRESS, awardLevel, loadProgress, saveProgress, type PlayerProgress } from './game/progress';
 import { StructureView } from './components/StructureView';
@@ -41,14 +41,14 @@ function App() {
   useEffect(() => {
     setValues(initialLevel(level)); setProcessed([]); setResult([]); setInput(''); setIndexInput('1');
     setFeedback('Nhiệm vụ mới đã sẵn sàng.'); setMoves(0); setErrors(0); setHints(0);
-    setComplete(false); setTrace([]); setTraversal(level.id === 'z2-l5' ? 'postorder' : 'inorder'); setIndexInput(level.id === 'z2-l2' ? '2' : '1');
+    setComplete(false); setTrace([]); setTraversal(level.id === 'z2-l7' ? 'postorder' : 'inorder'); setIndexInput(level.id === 'z2-l2' ? '2' : '1');
   }, [levelId]);
 
   const completedCount = Object.keys(progress.completed).length;
   const totalStars = Object.values(progress.completed).reduce((sum, item) => sum + item.stars, 0);
   const currentIndex = levels.findIndex(item => item.id === levelId);
   const unlocked = (id: string) => { const i = levels.findIndex(item => item.id === id); return i === 0 || Boolean(progress.completed[levels[i - 1]?.id]); };
-  const parMoves = level.module === 'stack' || level.module === 'queue' ? level.expected.length : level.id === 'z2-l4' ? 5 : 1;
+  const parMoves = level.module === 'stack' || level.module === 'queue' ? level.expected.length : level.id === 'z2-l5' ? 5 : 1;
   const calculateStars = (errorCount: number, hintCount: number, moveCount: number, seconds: number) => errorCount === 0 && hintCount === 0 && moveCount <= parMoves && seconds <= 90 ? 3 : errorCount <= 1 && hintCount <= 2 && moveCount <= parMoves + 2 && seconds <= 240 ? 2 : 1;
   const starsForRun = calculateStars(errors, hints, moves, elapsedSeconds);
 
@@ -91,6 +91,11 @@ function App() {
       awardIfDone([], next, output);
     }
   }
+  function runTreeMinMax() {
+    const tree = new BinarySearchTree(); values.forEach(v => tree.insert(Number(v)));
+    const output = [tree.min, tree.max].filter((value): value is number => value !== undefined);
+    setResult(output); setMoves(v => v + 1); setFeedback('MIN: ' + output[0] + ' · MAX: ' + output[1]); awardIfDone(output);
+  }
   function runTreeTraversal() {
     const tree = new BinarySearchTree(); values.forEach(v => tree.insert(Number(v)));
     const output = traversal === 'preorder' ? tree.preorder() : traversal === 'postorder' ? tree.postorder() : tree.inorder();
@@ -117,16 +122,21 @@ function App() {
         const next = [...values, value]; setValues(next); setInput(''); setMoves(v=>v+1); setFeedback('Đã thêm ' + value + ' vào ' + (level.module === 'stack' ? 'đỉnh Stack.' : 'cuối Queue.')); return;
       }
       if (level.module === 'list') {
+        if (level.id === 'z2-l4') {
+          if (!input.trim() || !Number.isFinite(numeric)) { recordError('Giá trị node phải là số.'); return; }
+          const doubly = new DoublyLinkedList<number>(); values.forEach((v,i)=>doubly.insert(i,Number(v))); doubly.insert(Number(indexInput),numeric);
+          const next = doubly.values; setValues(next); setResult(doubly.reverseValues); setMoves(v=>v+1); setFeedback('Đã cập nhật next và previous. Duyệt ngược: ' + doubly.reverseValues.join(' ← ')); awardIfDone([],next); return;
+        }
         const list = new LinkedList<number>(); values.forEach((v,i)=>list.insert(i,Number(v)));
-        if (level.id === 'z2-l1') { if (!Number.isFinite(numeric)) { recordError('Giá trị chèn phải là số.'); return; } list.insert(Number(indexInput), numeric); }
+        if (level.id === 'z2-l1') { if (!input.trim() || !Number.isFinite(numeric)) { recordError('Giá trị chèn phải là số.'); return; } list.insert(Number(indexInput), numeric); }
         else if (level.id === 'z2-l2') list.remove(Number(indexInput));
         else if (level.id === 'z2-l3') list.reverse();
         const next = list.values; setValues(next); setMoves(v=>v+1); setFeedback('Liên kết node đã được cập nhật bằng thao tác trên Linked List.'); awardIfDone([], next); return;
       }
       if (level.module === 'tree') {
         const tree = new BinarySearchTree(); values.forEach(v=>tree.insert(Number(v)));
-        if (level.id === 'z2-l4') {
-          if (!Number.isFinite(numeric)) { recordError('Khóa BST phải là số.'); return; }
+        if (level.id === 'z2-l5') {
+          if (!input.trim() || !Number.isFinite(numeric)) { recordError('Khóa BST phải là số.'); return; }
           if (!tree.insert(numeric)) { recordError('Khóa đã tồn tại trong BST.'); return; }
           const next = [...values, numeric]; setValues(next); setMoves(v=>v+1); setFeedback('Đã chèn ' + numeric + ' theo quy tắc BST. Hãy tiếp tục chèn các khóa còn thiếu.'); return;
         }
@@ -166,7 +176,7 @@ function App() {
   const ModuleIcon = iconMap[level.module as keyof typeof iconMap] ?? Cpu;
   const actions: ActionButton[] = [];
   if (level.module === 'stack' || level.module === 'queue') actions.push({label: level.module === 'stack' ? 'POP ↓' : 'DEQUEUE ↓', run: doStackQueue, primary: true});
-  if (level.module === 'list') actions.push({label: level.id === 'z2-l3' ? 'REVERSE ↔' : level.id === 'z2-l2' ? 'REMOVE NODE −' : 'INSERT NODE +', run: execute, primary: true});
+  if (level.module === 'list') actions.push({label: level.id === 'z2-l3' ? 'REVERSE ↔' : level.id === 'z2-l2' ? 'REMOVE NODE −' : level.id === 'z2-l4' ? 'INSERT DOUBLY NODE +' : 'INSERT NODE +', run: execute, primary: true});
   if (level.module === 'tree') actions.push({label: level.id === 'z2-l4' ? 'INSERT KEY +' : 'RUN TRAVERSAL', run: level.id === 'z2-l4' ? execute : runTreeTraversal, primary: true});
   if (level.module === 'graph') actions.push({label: 'RUN GRAPH ALGORITHM', run: execute, primary: true});
   if (level.module === 'hash') actions.push({label: level.id === 'z4-l1' ? 'INSERT KEY +' : 'DELETE KEY −', run: execute, primary: true});
@@ -194,11 +204,11 @@ function App() {
         {screen === 'play' && <motion.section key="play" className="page" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0}}>
           <button className="back-link" onClick={()=>setScreen('dashboard')}><ArrowLeft size={14}/> QUAY LẠI BẢN ĐỒ</button>
           <div className="play-layout"><section className="game-main"><div className="game-title"><div className="module-icon" style={{'--accent':activeModule?.color} as CSSProperties}><ModuleIcon size={22}/></div><div><div className="eyebrow">ZONE 0{level.zone} / {level.id.toUpperCase()}</div><h1>{level.title}</h1></div><span className="difficulty">{level.difficulty}</span></div><article className="mission-card"><div className="mission-label"><Sparkles size={14}/> SYSTEM ALERT / OBJECTIVE</div><h2>{level.mission}</h2><p>{level.action}</p></article><article className="workspace-card"><div className="workspace-head"><div><span>LIVE DATA STRUCTURE</span><small>ENGINE EXECUTION VIEW</small></div><button className="icon-btn" onClick={resetLevel} title="Khởi động lại"><RotateCcw size={15}/></button></div><StructureView values={values} processed={processed} label={level.module.toUpperCase()}/>{result.length>0&&<div className="result-strip"><span>ALGORITHM OUTPUT</span>{result.map((v,i)=><b key={i}>{v}</b>)}</div>}{trace.length>0&&<div className="trace-panel"><div>ALGORITHM TRACE <small>{trace.length} trạng thái</small></div><div className="trace-list">{trace.map((step,i)=><span key={i}>{i+1}. [{step.join(', ')}]</span>)}</div></div>}
-              <div className="action-area">{level.module==='list'&&level.id!=='z2-l3'&&<><label>GIÁ TRỊ {level.id==='z2-l1'?'NODE':'INDEX'}<input value={level.id==='z2-l1'?input:indexInput} onChange={e=>level.id==='z2-l1'?setInput(e.target.value):setIndexInput(e.target.value)} placeholder={level.id==='z2-l1'?'15':'2'}/></label>{level.id==='z2-l1'&&<label>VỊ TRÍ INDEX<input value={indexInput} onChange={e=>setIndexInput(e.target.value)}/></label>}</>}
-              {(level.module==='tree'&&level.id==='z2-l4'||level.module==='hash')&&<label>KHÓA / VALUE<input value={input} onChange={e=>setInput(e.target.value)} placeholder={level.module==='hash'?'32':'20'}/></label>}
-              {level.module==='tree'&&<label>KIỂU DUYỆT<select value={traversal} onChange={e=>setTraversal(e.target.value as typeof traversal)}><option value="preorder">Preorder</option><option value="inorder">Inorder</option><option value="postorder">Postorder</option></select></label>}
+              <div className="action-area">{level.module==='list'&&level.id!=='z2-l3'&&<><label>GIÁ TRỊ NODE<input value={input} onChange={e=>setInput(e.target.value)} placeholder={level.id==='z2-l4'?'4':'15'}/></label><label>VỊ TRÍ INDEX<input value={indexInput} onChange={e=>setIndexInput(e.target.value)}/></label></>}
+              {(level.module==='tree'&&level.id==='z2-l5'||level.module==='hash')&&<label>KHÓA / VALUE<input value={input} onChange={e=>setInput(e.target.value)} placeholder={level.module==='hash'?'32':'20'}/></label>}
+              {level.module==='tree'&&level.id==='z2-l7'&&<label>KIỂU DUYỆT<select value={traversal} onChange={e=>setTraversal(e.target.value as typeof traversal)}><option value="preorder">Preorder</option><option value="inorder">Inorder</option><option value="postorder">Postorder</option></select></label>}
               {level.module==='search'&&<><label>GIÁ TRỊ CẦN TÌM<input value={input} onChange={e=>setInput(e.target.value)} placeholder="42"/></label><label>THUẬT TOÁN<select value={searchMode} onChange={e=>setSearchMode(e.target.value as typeof searchMode)}><option value="binary">Binary Search</option><option value="linear">Linear Search</option></select></label></>}
-              {level.module==='stack'||level.module==='queue'?<><label>VALUE<input value={input} onChange={e=>setInput(e.target.value)} placeholder="Nhập dữ liệu..."/></label><button className="action-btn" onClick={addStackQueue}>{level.module==='stack'?'PUSH +':'ENQUEUE +'}</button><button className="action-btn" onClick={peekStackQueue}>PEEK ◉</button><button className="action-btn primary" onClick={doStackQueue}>{level.module==='stack'?'POP ↓':'DEQUEUE ↓'}</button></>:actions.map(action=><button key={action.label} className="action-btn primary" onClick={action.run}>{action.label}</button>)}{level.module==='tree'&&level.id==='z2-l4'&&<button className="action-btn" onClick={runTreeTraversal}>INORDER VERIFY ✓</button>}
+              {level.module==='stack'||level.module==='queue'?<><label>VALUE<input value={input} onChange={e=>setInput(e.target.value)} placeholder="Nhập dữ liệu..."/></label><button className="action-btn" onClick={addStackQueue}>{level.module==='stack'?'PUSH +':'ENQUEUE +'}</button><button className="action-btn" onClick={peekStackQueue}>PEEK ◉</button><button className="action-btn primary" onClick={doStackQueue}>{level.module==='stack'?'POP ↓':'DEQUEUE ↓'}</button></>:actions.map(action=><button key={action.label} className="action-btn primary" onClick={action.run}>{action.label}</button>)}{level.module==='tree'&&level.id==='z2-l5'&&<button className="action-btn" onClick={runTreeTraversal}>INORDER VERIFY ✓</button>}
               <button className="action-btn hint-btn" onClick={useHint}><CircleHelp size={14}/> GỢI Ý</button></div>
               <div className={complete?'feedback success':'feedback'}><span>{complete?<Check size={15}/>:<Activity size={15}/>}</span>{feedback}</div>
               {complete&&<div className="complete-panel"><div><Trophy size={22}/><strong>NHIỆM VỤ HOÀN THÀNH</strong><span>{starsForRun} / 3 sao · +{50+starsForRun*25} XP</span></div><button className="primary-btn" onClick={nextLevel}>NHIỆM VỤ TIẾP THEO <ChevronRight size={15}/></button></div>}
