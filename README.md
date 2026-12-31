@@ -32,9 +32,9 @@ npm run test:e2e
 ## Gameplay hiện có
 
 - 4 zone, 24 nhiệm vụ tăng dần, có boss challenge.
-- Stack: POP theo LIFO; Queue: DEQUEUE theo FIFO.
-- Singly Linked List: insert, remove, reverse.
-- BST: insert và preorder/inorder/postorder.
+- Stack: PUSH, POP, PEEK theo LIFO; Queue: ENQUEUE, DEQUEUE, PEEK theo FIFO.
+- Singly/Doubly Linked List: insert, remove, reverse và duyệt hai chiều.
+- BST: insert, tìm kiếm, min/max và preorder/inorder/postorder.
 - Graph: BFS, DFS, shortest path.
 - Hash Table: hash index, collision chaining, insert/delete.
 - Sorting: Bubble, Selection, Insertion, Merge Sort.
@@ -46,7 +46,7 @@ npm run test:e2e
 ## Cấu trúc thư mục
 
 - `src/engine`: implementation cấu trúc dữ liệu và thuật toán thuần TypeScript.
-- `src/data`: metadata module và 22 level.
+- `src/data`: metadata module và 24 level.
 - `src/game`: lưu trữ và tính điểm tiến trình.
 - `src/components`: component trực quan hóa.
 - `src/App.tsx`: điều phối màn hình và gameplay.
