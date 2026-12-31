@@ -60,5 +60,5 @@ test('Doubly Linked List mission updates the chain', async ({ page }) => {
   await page.getByPlaceholder('4').fill('4');
   await page.getByRole('button', { name: 'INSERT DOUBLY NODE +' }).click();
   await expect(page.getByText('NHIỆM VỤ HOÀN THÀNH')).toBeVisible();
-  await expect(page.getByText(/Duyệt ngược: 3 ← 4 ← 2 ← 1/)).toBeVisible();
+  await expect(page.locator('.result-strip b')).toHaveText(['3','4','2','1']);
 });
