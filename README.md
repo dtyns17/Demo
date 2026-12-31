@@ -1,14 +1,15 @@
 # DATA STRUCTURES: THE LAST ALGORITHM
 
-Web game học Cấu trúc dữ liệu và Giải thuật thông qua thao tác trực tiếp. Giao diện tiếng Việt, phong cách Dark Technology.
+Web game giáo dục bằng tiếng Việt, nơi người chơi khôi phục hệ thống số bằng thao tác trực tiếp trên cấu trúc dữ liệu và giải thuật.
 
 ## Công nghệ
 
-- React + TypeScript + Vite
-- Zustand (dự kiến dùng cho tiến trình mở rộng)
-- Framer Motion và Lucide (đã khai báo dependencies)
+- React 19, TypeScript, Vite
+- Framer Motion cho chuyển động giao diện và trực quan hóa node
+- Lucide React cho icon
 - Vitest cho unit test
 - GitHub Actions cho CI
+- localStorage cho lưu tiến trình trên thiết bị
 
 ## Chạy local
 
@@ -26,18 +27,36 @@ npm test
 npm run build
 ```
 
-## Module đã có engine
+## Gameplay hiện có
 
-- Stack: LIFO, push/pop/peek.
-- Queue: FIFO, enqueue/dequeue/peek.
-- Linked List: singly linked list với node và con trỏ next.
-- Tree: Binary Search Tree và inorder traversal.
-- Graph: BFS với queue.
-- Hash Table: hash index và collision handling bằng chaining.
-- Sorting & Searching: Bubble Sort và Binary Search.
+- 4 zone, 22 nhiệm vụ tăng dần, có boss challenge.
+- Stack: POP theo LIFO; Queue: DEQUEUE theo FIFO.
+- Singly Linked List: insert, remove, reverse.
+- BST: insert và preorder/inorder/postorder.
+- Graph: BFS, DFS, shortest path.
+- Hash Table: hash index, collision chaining, insert/delete.
+- Sorting: Bubble, Selection, Insertion, Merge Sort.
+- Searching: Linear Search và Binary Search.
+- Hệ thống điểm XP, 1–3 sao, mở khóa tuần tự và lưu tiến trình local.
+- Dashboard, Gameplay, Learning Center, Profile, Settings.
+- Giải thích kiến thức, Big O thời gian/bộ nhớ và ứng dụng thực tế sau nhiệm vụ.
 
-## Trạng thái phát triển
+## Cấu trúc thư mục
 
-Bản đầu tiên tập trung vào nền tảng gameplay và các engine cốt lõi. Một số màn đang dùng nhiệm vụ mẫu để kiểm tra engine; chưa có level map đầy đủ, boss, animation từng bước, tài khoản cloud hoặc bảng xếp hạng. Xem [roadmap](docs/ROADMAP.md) và [kiến trúc](docs/ARCHITECTURE.md).
+- `src/engine`: implementation cấu trúc dữ liệu và thuật toán thuần TypeScript.
+- `src/data`: metadata module và 22 level.
+- `src/game`: lưu trữ và tính điểm tiến trình.
+- `src/components`: component trực quan hóa.
+- `src/App.tsx`: điều phối màn hình và gameplay.
+- `tests`: unit tests cho engine và tiến trình.
 
-Chưa công bố demo production cho tới khi hoàn tất kiểm thử và triển khai.
+## Giới hạn đã biết
+
+- Tiến trình lưu trong localStorage, chưa có đăng nhập hoặc đồng bộ đa thiết bị.
+- Âm thanh, leaderboard online và cloud profile chưa được tích hợp.
+- Game hiện dùng bộ dữ liệu nhiệm vụ được định nghĩa sẵn; các màn chơi đều chạy logic engine thực, không dùng animation giả thay cho thao tác.
+- Cần tiếp tục kiểm thử thủ công trên trình duyệt và thiết bị di động trước khi phát hành.
+
+## Trạng thái
+
+Đang phát triển trên nhánh `feature/dsa-game-foundation`. Chưa tuyên bố deploy production cho tới khi build, kiểm thử và xác minh host công khai.
