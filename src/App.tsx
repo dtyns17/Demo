@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Activity, ArrowLeft, BookOpen, Check, ChevronRight, CircleHelp, Cpu, Database, GitBranch, GraduationCap, Hash, Layers, Lock, Network, RotateCcw, Search, Settings, ShieldCheck, Sparkles, Star, Trophy, UserRound, Zap } from 'lucide-react';
+import { Activity, ArrowLeft, BookOpen, Check, ChevronRight, CircleHelp, Cpu, Database, GitBranch, Hash, Layers, Lock, Network, RotateCcw, Search, Settings, ShieldCheck, Sparkles, Star, Trophy, UserRound, Zap } from 'lucide-react';
 import { modules } from './data/modules';
 import { levels, zones, type Level } from './data/levels';
 import { Stack, Queue, LinkedList, BinarySearchTree, bfs, HashTable, bubbleSort, binarySearch } from './engine/structures';
