@@ -13,7 +13,7 @@
 
 ## Remaining before public release
 
-- [x] Add Playwright browser E2E smoke tests for campaign unlock, local profile navigation and mobile viewport.
+- [x] Add Playwright browser E2E smoke tests for Stack campaign unlock, Queue FIFO, Doubly Linked List, local profile navigation and mobile viewport.
 - [ ] Validate mobile/tablet interaction on real browsers.
 - [ ] Add sound effects and complete accessibility review.
 - [ ] Add backend accounts/cloud sync/online leaderboard if required.
