@@ -96,6 +96,17 @@ function App() {
     const output = traversal === 'preorder' ? tree.preorder() : traversal === 'postorder' ? tree.postorder() : tree.inorder();
     setResult(output); setMoves(v => v + 1); setFeedback(traversal.toUpperCase() + ': ' + output.join(' → ')); awardIfDone(output);
   }
+  function addStackQueue() {
+    if (!input.trim()) { recordError('Hãy nhập dữ liệu trước khi thêm.'); return; }
+    if (level.module === 'stack') { const stack = new Stack<string | number>(); values.forEach(value => stack.push(value)); stack.push(input.trim()); setValues(stack.values); }
+    else { const queue = new Queue<string | number>(); values.forEach(value => queue.enqueue(value)); queue.enqueue(input.trim()); setValues(queue.values); }
+    setInput(''); setMoves(v => v + 1); setFeedback('Đã thêm ' + input.trim() + ' vào cấu trúc dữ liệu.');
+  }
+  function peekStackQueue() {
+    if (level.module === 'stack') { const stack = new Stack<string | number>(); values.forEach(value => stack.push(value)); const top = stack.peek(); if (top === undefined) { recordError('Stack rỗng.'); return; } setFeedback('PEEK: phần tử trên đỉnh Stack là ' + top + '. Không xóa phần tử.'); }
+    else { const queue = new Queue<string | number>(); values.forEach(value => queue.enqueue(value)); const front = queue.peek(); if (front === undefined) { recordError('Queue rỗng.'); return; } setFeedback('PEEK: request đầu hàng là ' + front + '. Không xóa phần tử.'); }
+    setMoves(v => v + 1);
+  }
   function execute() {
     if (complete) return;
     const numeric = Number(input);
@@ -187,7 +198,7 @@ function App() {
               {(level.module==='tree'&&level.id==='z2-l4'||level.module==='hash')&&<label>KHÓA / VALUE<input value={input} onChange={e=>setInput(e.target.value)} placeholder={level.module==='hash'?'32':'20'}/></label>}
               {level.module==='tree'&&<label>KIỂU DUYỆT<select value={traversal} onChange={e=>setTraversal(e.target.value as typeof traversal)}><option value="preorder">Preorder</option><option value="inorder">Inorder</option><option value="postorder">Postorder</option></select></label>}
               {level.module==='search'&&<><label>GIÁ TRỊ CẦN TÌM<input value={input} onChange={e=>setInput(e.target.value)} placeholder="42"/></label><label>THUẬT TOÁN<select value={searchMode} onChange={e=>setSearchMode(e.target.value as typeof searchMode)}><option value="binary">Binary Search</option><option value="linear">Linear Search</option></select></label></>}
-              {level.module==='stack'||level.module==='queue'?<button className="action-btn primary" onClick={doStackQueue}>{level.module==='stack'?'POP ↓':'DEQUEUE ↓'}</button>:actions.map(action=><button key={action.label} className="action-btn primary" onClick={action.run}>{action.label}</button>)}{level.module==='tree'&&level.id==='z2-l4'&&<button className="action-btn" onClick={runTreeTraversal}>INORDER VERIFY ✓</button>}
+              {level.module==='stack'||level.module==='queue'?<><label>VALUE<input value={input} onChange={e=>setInput(e.target.value)} placeholder="Nhập dữ liệu..."/></label><button className="action-btn" onClick={addStackQueue}>{level.module==='stack'?'PUSH +':'ENQUEUE +'}</button><button className="action-btn" onClick={peekStackQueue}>PEEK ◉</button><button className="action-btn primary" onClick={doStackQueue}>{level.module==='stack'?'POP ↓':'DEQUEUE ↓'}</button></>:actions.map(action=><button key={action.label} className="action-btn primary" onClick={action.run}>{action.label}</button>)}{level.module==='tree'&&level.id==='z2-l4'&&<button className="action-btn" onClick={runTreeTraversal}>INORDER VERIFY ✓</button>}
               <button className="action-btn hint-btn" onClick={useHint}><CircleHelp size={14}/> GỢI Ý</button></div>
               <div className={complete?'feedback success':'feedback'}><span>{complete?<Check size={15}/>:<Activity size={15}/>}</span>{feedback}</div>
               {complete&&<div className="complete-panel"><div><Trophy size={22}/><strong>NHIỆM VỤ HOÀN THÀNH</strong><span>{starsForRun} / 3 sao · +{50+starsForRun*25} XP</span></div><button className="primary-btn" onClick={nextLevel}>NHIỆM VỤ TIẾP THEO <ChevronRight size={15}/></button></div>}
