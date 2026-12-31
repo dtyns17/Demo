@@ -129,7 +129,7 @@ function App() {
         }
         const list = new LinkedList<number>(); values.forEach((v,i)=>list.insert(i,Number(v)));
         if (level.id === 'z2-l1') { if (!input.trim() || !Number.isFinite(numeric)) { recordError('Giá trị chèn phải là số.'); return; } list.insert(Number(indexInput), numeric); }
-        else if (level.id === 'z2-l2') list.remove(Number(indexInput));
+        else if (level.id === 'z2-l2') { const removed = list.remove(Number(indexInput)); if (removed === undefined) { recordError('Index không tồn tại trong Linked List.'); return; } }
         else if (level.id === 'z2-l3') list.reverse();
         const next = list.values; setValues(next); setMoves(v=>v+1); setFeedback('Liên kết node đã được cập nhật bằng thao tác trên Linked List.'); awardIfDone([], next); return;
       }
@@ -152,8 +152,8 @@ function App() {
       }
       if (level.module === 'hash') {
         const table = new HashTable(10); values.forEach(v=>table.insert(Number(v)));
-        if (!Number.isFinite(numeric)) { recordError('Khóa hash phải là số.'); return; }
-        if (level.id === 'z4-l1') table.insert(numeric); else table.delete(numeric);
+        if (!input.trim() || !Number.isFinite(numeric)) { recordError('Khóa hash phải là số.'); return; }
+        if (level.id === 'z4-l1') { if (!table.insert(numeric)) { recordError('Khóa đã tồn tại trong bảng băm.'); return; } } else if (!table.delete(numeric)) { recordError('Không tìm thấy khóa cần xóa.'); return; }
         const next = table.values.flat(); setValues(next); setMoves(v=>v+1); setFeedback('Bucket được cập nhật bằng Separate Chaining.'); awardIfDone([], next); return;
       }
       if (level.module === 'sort') {
@@ -162,7 +162,7 @@ function App() {
         setMoves(v=>v+1); setFeedback('Mảng sau sắp xếp: ' + output.join(' · ')); awardIfDone(output); return;
       }
       if (level.module === 'search') {
-        if (!Number.isFinite(numeric)) { recordError('Khóa tìm kiếm phải là số.'); return; }
+        if (!input.trim() || !Number.isFinite(numeric)) { recordError('Khóa tìm kiếm phải là số.'); return; }
         const found = searchMode === 'binary' ? binarySearch(values.map(Number), numeric) : linearSearch(values.map(Number), numeric);
         const output = [found]; setResult(output); setMoves(v=>v+1); setFeedback(found >= 0 ? 'Tìm thấy tại index ' + found + '.' : 'Không tìm thấy khóa.'); awardIfDone(output); return;
       }
