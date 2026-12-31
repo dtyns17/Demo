@@ -17,7 +17,8 @@
 - [ ] Validate mobile/tablet interaction on real browsers.
 - [ ] Add sound effects and complete accessibility review.
 - [ ] Add backend accounts/cloud sync/online leaderboard if required.
-- [x] Add Vercel SPA deployment configuration.\n- [ ] Connect Vercel project, deploy and verify the public URL.
+- [x] Add Vercel SPA deployment configuration.
+- [ ] Connect Vercel project, deploy and verify the public URL.
 - [ ] Perform final QA on all 24 levels and publish release notes.
 
 ## Acceptance notes
