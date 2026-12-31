@@ -8,6 +8,7 @@ Web game giáo dục bằng tiếng Việt, nơi người chơi khôi phục h�
 - Framer Motion cho chuyển động giao diện và trực quan hóa node
 - Lucide React cho icon
 - Vitest cho unit test
+- Playwright cho browser E2E và responsive smoke tests
 - GitHub Actions cho CI
 - localStorage cho lưu tiến trình trên thiết bị
 
@@ -25,6 +26,7 @@ npm run dev
 ```bash
 npm test
 npm run build
+npm run test:e2e
 ```
 
 ## Gameplay hiện có
@@ -49,6 +51,10 @@ npm run build
 - `src/components`: component trực quan hóa.
 - `src/App.tsx`: điều phối màn hình và gameplay.
 - `tests`: unit tests cho engine và tiến trình.
+
+## Deploy lên Vercel
+
+Repository đã có `vercel.json`. Import repository trên Vercel, chọn branch `feature/dsa-game-foundation` để preview hoặc `main` sau khi merge; Vercel tự chạy `npm run build` và publish thư mục `dist`. Chưa có URL production được xác minh.
 
 ## Giới hạn đã biết
 
