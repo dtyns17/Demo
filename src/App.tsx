@@ -41,7 +41,7 @@ function App() {
   useEffect(() => {
     setValues(initialLevel(level)); setProcessed([]); setResult([]); setInput(''); setIndexInput('1');
     setFeedback('Nhiệm vụ mới đã sẵn sàng.'); setMoves(0); setErrors(0); setHints(0);
-    setComplete(false); setTrace([]); setTraversal(level.id === 'z2-l7' ? 'postorder' : 'inorder'); setIndexInput(level.id === 'z2-l2' ? '2' : '1');
+    setComplete(false); setTrace([]); setTraversal(level.id === 'z2-l7' ? 'postorder' : 'inorder'); setIndexInput(level.id === 'z2-l2' || level.id === 'z2-l4' ? '2' : '1');
   }, [levelId]);
 
   const completedCount = Object.keys(progress.completed).length;
@@ -177,7 +177,7 @@ function App() {
   const actions: ActionButton[] = [];
   if (level.module === 'stack' || level.module === 'queue') actions.push({label: level.module === 'stack' ? 'POP ↓' : 'DEQUEUE ↓', run: doStackQueue, primary: true});
   if (level.module === 'list') actions.push({label: level.id === 'z2-l3' ? 'REVERSE ↔' : level.id === 'z2-l2' ? 'REMOVE NODE −' : level.id === 'z2-l4' ? 'INSERT DOUBLY NODE +' : 'INSERT NODE +', run: execute, primary: true});
-  if (level.module === 'tree') actions.push({label: level.id === 'z2-l4' ? 'INSERT KEY +' : 'RUN TRAVERSAL', run: level.id === 'z2-l4' ? execute : runTreeTraversal, primary: true});
+  if (level.module === 'tree') actions.push({label: level.id === 'z2-l5' ? 'INSERT KEY +' : level.id === 'z2-l6' ? 'FIND MIN / MAX' : 'RUN TRAVERSAL', run: level.id === 'z2-l5' ? execute : level.id === 'z2-l6' ? runTreeMinMax : runTreeTraversal, primary: true});
   if (level.module === 'graph') actions.push({label: 'RUN GRAPH ALGORITHM', run: execute, primary: true});
   if (level.module === 'hash') actions.push({label: level.id === 'z4-l1' ? 'INSERT KEY +' : 'DELETE KEY −', run: execute, primary: true});
   if (level.module === 'sort' || level.module === 'search') actions.push({label: 'EXECUTE ALGORITHM ▶', run: execute, primary: true});
