@@ -31,7 +31,7 @@ npm run test:e2e
 
 ## Gameplay hiện có
 
-- 4 zone, 22 nhiệm vụ tăng dần, có boss challenge.
+- 4 zone, 24 nhiệm vụ tăng dần, có boss challenge.
 - Stack: POP theo LIFO; Queue: DEQUEUE theo FIFO.
 - Singly Linked List: insert, remove, reverse.
 - BST: insert và preorder/inorder/postorder.
