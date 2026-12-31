@@ -13,11 +13,11 @@
 
 ## Remaining before public release
 
-- [ ] Add automated browser E2E tests for the full campaign.
+- [x] Add Playwright browser E2E smoke tests for campaign unlock, local profile navigation and mobile viewport.
 - [ ] Validate mobile/tablet interaction on real browsers.
-- [ ] Add sound effects and accessibility review.
+- [ ] Add sound effects and complete accessibility review.
 - [ ] Add backend accounts/cloud sync/online leaderboard if required.
-- [ ] Deploy to Vercel or Netlify and verify the public URL.
+- [x] Add Vercel SPA deployment configuration.\n- [ ] Connect Vercel project, deploy and verify the public URL.
 - [ ] Perform final QA on all 22 levels and publish release notes.
 
 ## Acceptance notes
