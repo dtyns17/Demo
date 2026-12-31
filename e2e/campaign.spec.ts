@@ -33,3 +33,32 @@ test('layout stays within a narrow mobile viewport', async ({ page }) => {
   expect(widths.content).toBeLessThanOrEqual(widths.viewport + 1);
   await expect(page.getByRole('button', { name: /TIẾP TỤC NHIỆM VỤ/i })).toBeVisible();
 });
+
+test('Queue controls preserve FIFO order', async ({ page }) => {
+  await page.addInitScript(() => {
+    const completed = Object.fromEntries(['z1-l1','z1-l2'].map(id => [id, { stars: 3, xp: 125, completedAt: Date.now() }]));
+    localStorage.setItem('the-last-algorithm-progress-v1', JSON.stringify({ completed, totalXp: 250, operations: 6, errors: 0, hints: 0 }));
+  });
+  await page.reload();
+  await page.getByTitle('Request Dispatch').click();
+  await expect(page.getByRole('heading', { name: 'Request Dispatch' })).toBeVisible();
+  await page.getByRole('button', { name: 'PEEK ◉' }).click();
+  await expect(page.getByText(/request đầu hàng là REQ-101/i)).toBeVisible();
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'DEQUEUE ↓' }).click();
+  await expect(page.getByText('NHIỆM VỤ HOÀN THÀNH')).toBeVisible();
+});
+
+test('Doubly Linked List mission updates the chain', async ({ page }) => {
+  await page.addInitScript(() => {
+    const ids = ['z1-l1','z1-l2','z1-l3','z1-l4','z1-l5','z2-l1','z2-l2','z2-l3'];
+    const completed = Object.fromEntries(ids.map(id => [id, { stars: 3, xp: 125, completedAt: Date.now() }]));
+    localStorage.setItem('the-last-algorithm-progress-v1', JSON.stringify({ completed, totalXp: 1000, operations: 20, errors: 0, hints: 0 }));
+  });
+  await page.reload();
+  await page.getByTitle('Bidirectional Data Chain').click();
+  await expect(page.getByRole('heading', { name: 'Bidirectional Data Chain' })).toBeVisible();
+  await page.getByPlaceholder('4').fill('4');
+  await page.getByRole('button', { name: 'INSERT DOUBLY NODE +' }).click();
+  await expect(page.getByText('NHIỆM VỤ HOÀN THÀNH')).toBeVisible();
+  await expect(page.getByText(/Duyệt ngược: 3 ← 4 ← 2 ← 1/)).toBeVisible();
+});
