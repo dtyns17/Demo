@@ -39,7 +39,7 @@ function App() {
   useEffect(() => {
     setValues(initialLevel(level)); setProcessed([]); setResult([]); setInput(''); setIndexInput('1');
     setFeedback('Nhiệm vụ mới đã sẵn sàng.'); setMoves(0); setErrors(0); setHints(0);
-    setComplete(false); setTrace([]); setTraversal(level.id === 'z2-l5' ? 'postorder' : 'inorder');
+    setComplete(false); setTrace([]); setTraversal(level.id === 'z2-l5' ? 'postorder' : 'inorder'); setIndexInput(level.id === 'z2-l2' ? '2' : '1');
   }, [levelId]);
 
   const completedCount = Object.keys(progress.completed).length;
